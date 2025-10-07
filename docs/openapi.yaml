@@ -1,0 +1,397 @@
+openapi: 3.0.3
+info:
+  title: Essential CRM API
+  version: 1.0.0
+  description: REST API for Essential CRM
+servers:
+  - url: /api
+paths:
+  /auth/login:
+    post:
+      summary: Login and create session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  user: { $ref: '#/components/schemas/User' }
+  /leads:
+    get:
+      summary: List leads
+      parameters:
+        - in: query
+          name: stage
+          schema: { $ref: '#/components/schemas/LeadStage' }
+        - in: query
+          name: venue_type
+          schema: { $ref: '#/components/schemas/VenueType' }
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: sort
+          schema: { type: string, example: 'score desc' }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 25 }
+        - in: query
+          name: offset
+          schema: { type: integer, default: 0 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Lead' }
+                  total: { type: integer }
+    post:
+      summary: Create lead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeadCreate'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lead' }
+  /leads/{id}:
+    get:
+      summary: Get lead
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lead' }
+    put:
+      summary: Update lead
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadUpdate' }
+      responses:
+        '200': { description: OK }
+  /leads/{id}/stage:
+    post:
+      summary: Update lead stage
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [stage]
+              properties:
+                stage: { $ref: '#/components/schemas/LeadStage' }
+      responses:
+        '200': { description: OK }
+  /leads/{leadId}/activities:
+    get:
+      summary: List activities for lead
+      parameters:
+        - in: path
+          name: leadId
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Activity' }
+    post:
+      summary: Create activity
+      parameters:
+        - in: path
+          name: leadId
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ActivityCreate' }
+      responses:
+        '201': { description: Created }
+  /leads/{leadId}/meetings:
+    get:
+      summary: List meetings for lead
+      parameters:
+        - in: path
+          name: leadId
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Meeting' }
+    post:
+      summary: Create meeting
+      parameters:
+        - in: path
+          name: leadId
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MeetingCreate' }
+      responses:
+        '201': { description: Created }
+  /meetings/{id}:
+    get:
+      summary: Get meeting
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Meeting' }
+  /meetings/{id}/agreement:
+    post:
+      summary: Generate and send pilot agreement
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '202': { description: Accepted }
+  /meetings/{id}/photo:
+    post:
+      summary: Upload meeting spot photo
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '201': { description: Created }
+  /documents/{id}:
+    get:
+      summary: Download document
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: OK }
+  /tasks/today:
+    get:
+      summary: Get Today’s 25 tasks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Task' }
+  /templates:
+    get:
+      summary: List templates
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Template' }
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        email: { type: string }
+        name: { type: string }
+        role: { type: string, enum: ['owner','sales','admin'] }
+    VenueType:
+      type: string
+      enum: [mall, gym, hotel, airport, university, other]
+    LeadStage:
+      type: string
+      enum: [new, contacted, meeting, pilot, installed, lost]
+    Lead:
+      type: object
+      properties:
+        id: { type: integer }
+        venue_name: { type: string }
+        venue_type: { $ref: '#/components/schemas/VenueType' }
+        city: { type: string }
+        foot_traffic_daily_estimate: { type: integer }
+        decision_maker_name: { type: string }
+        decision_maker_role: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        stage: { $ref: '#/components/schemas/LeadStage' }
+        score: { type: integer }
+        fit_notes: { type: string }
+        owner_user_id: { type: integer }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    LeadCreate:
+      type: object
+      required: [venue_name, venue_type]
+      properties:
+        venue_name: { type: string }
+        venue_type: { $ref: '#/components/schemas/VenueType' }
+        city: { type: string }
+        foot_traffic_daily_estimate: { type: integer }
+        decision_maker_name: { type: string }
+        decision_maker_role: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        score: { type: integer }
+        fit_notes: { type: string }
+    LeadUpdate:
+      type: object
+      properties:
+        venue_name: { type: string }
+        venue_type: { $ref: '#/components/schemas/VenueType' }
+        city: { type: string }
+        foot_traffic_daily_estimate: { type: integer }
+        decision_maker_name: { type: string }
+        decision_maker_role: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        stage: { $ref: '#/components/schemas/LeadStage' }
+        score: { type: integer }
+        fit_notes: { type: string }
+    Activity:
+      type: object
+      properties:
+        id: { type: integer }
+        lead_id: { type: integer }
+        type: { type: string, enum: [email, call, meeting, dm, note] }
+        subject: { type: string }
+        body: { type: string }
+        outcome: { type: string }
+        at: { type: string, format: date-time }
+        created_by_user_id: { type: integer }
+    ActivityCreate:
+      type: object
+      required: [type, at]
+      properties:
+        type: { type: string, enum: [email, call, meeting, dm, note] }
+        subject: { type: string }
+        body: { type: string }
+        outcome: { type: string }
+        at: { type: string, format: date-time }
+    Meeting:
+      type: object
+      properties:
+        id: { type: integer }
+        lead_id: { type: integer }
+        scheduled_at: { type: string, format: date-time }
+        location_notes: { type: string }
+        discovery_answers: { type: object, additionalProperties: true }
+        spot_photo_path: { type: string }
+        outlet_distance_ft: { type: number, format: float }
+        walkway_width_ft: { type: number, format: float }
+        roi_inputs: { type: object, additionalProperties: true }
+        agreement_sent_at: { type: string, format: date-time }
+    MeetingCreate:
+      type: object
+      required: [scheduled_at]
+      properties:
+        scheduled_at: { type: string, format: date-time }
+        location_notes: { type: string }
+    Document:
+      type: object
+      properties:
+        id: { type: integer }
+        lead_id: { type: integer }
+        type: { type: string, enum: [one_pager, coi, w9, pilot_agreement, photo] }
+        path: { type: string }
+        file_name: { type: string }
+        mime_type: { type: string }
+        size_bytes: { type: integer }
+        uploaded_by_user_id: { type: integer }
+        uploaded_at: { type: string, format: date-time }
+    Task:
+      type: object
+      properties:
+        id: { type: integer }
+        lead_id: { type: integer }
+        title: { type: string }
+        due_at: { type: string, format: date-time }
+        status: { type: string, enum: [open, done, cancelled] }
+        created_by_user_id: { type: integer }
+        created_at: { type: string, format: date-time }
+        completed_at: { type: string, format: date-time }
+    Template:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        channel: { type: string, enum: [email, call, dm] }
+        subject: { type: string }
+        body: { type: string }
+        is_active: { type: boolean }
+        created_by_user_id: { type: integer }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
