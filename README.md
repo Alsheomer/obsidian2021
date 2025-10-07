@@ -1,21 +1,70 @@
-# Notes prises avec Obsidian
+# Essential CRM
 
-Ce répertoire contient des notes de lecture personnelles prises avec l'outil Obsidian depuis février 2021. Cela explique pourquoi les notes sont formatées en [[markdown]]. 
-Il s'agit de notes de lecture, mais dans certains cas de projets un peu plus aboutis et originaux, ce qui fait que l'ensemble de ces notes est sous licence CC-by 4.0
+A lightweight, battle-tested CRM built for turning venue leads into live Essentia placements.
 
-# Pourquoi certains fichiers sont vides
+## Tech Stack
 
-Certaines de ces notes sont vides. Lorsqu'on crée une note sur Obsidian, à l'instar des liens rouges dans l'encyclopédie Wikipédia, on fait des renvois vers des notes qui n'existent pas encore mais avec lesquelles on peut déjà lier d'autres notes. Ces notes seront complétées ultérieurement. Cette manière de procéder explique pourquoi une majorité de ces notes sont en réalité vides. 
+- **Backend**: PHP 7.4+
+- **Database**: MySQL 5.7+
+- **Frontend**: Server-rendered HTML with jQuery
+- **Server**: Apache (LAMP stack)
 
-# Pourquoi ces notes sont sur un répertoire public (Github)
+## Quick Start
 
-Github sert à la fois de back-up de mes notes personnelles et d'accès en ligne à ces notes. Tant mieux si elles peuvent aussi servir à d'autres personnes.
-Il s'agit de notes de lectures (essentiellement de la paraphrase, des citations et une interprétation personnelle des faits et des concepts qui y sont relatés. On n'y trouvera aucun détail ni sur ma [[Vie privée|vie privée]] (en dehors de la recension de mes lectures) si sur celles des autres. 
+1. **Setup Database**
+   ```bash
+   mysql -u root -p < database/schema.sql
+   ```
 
-# Convertir ces notes en PDF
+2. **Configure**
+   ```bash
+   cp config/config.sample.php config/config.php
+   # Edit config.php with your database credentials
+   ```
 
-Ces notes rédigées dans le format Markdown (MD) comportent des références formatées avec la norme IEEE. Pour convertir les documents en PDF, j'utilise pandoc avec LaTeX et le filtre citeproc-pandoc. 
+3. **Set Permissions**
+   ```bash
+   chmod 755 uploads/
+   chmod 755 documents/
+   ```
 
-> pandoc note.md --pdf-engine=xelatex --filter pandoc-citeproc -f markdown+smart -o note.pdf
+4. **Access**
+   Navigate to `http://localhost/essential-crm`
 
-Pour plus d'info voir [ici](https://www.damienbelveze.fr/2020/09/17/concevoir-une-presentation-en-markdown/)
+## Features
+
+- **Lead Tracker**: Manage 200+ venues with stages (New, Contacted, Meeting, Pilot, Installed, Lost)
+- **Meeting Mode**: Guided talk track, ROI calculator, photo capture, and one-click pilot agreement
+- **Templates**: Pre-built email, call script, LinkedIn DM templates
+- **Document Management**: Store and send flyers, COI, W-9, pilot agreements
+- **Follow-up Automation**: Auto-create tasks and daily "Do List"
+- **Analytics**: Track meetings, pilots, installs, and conversion rates
+
+## Documentation
+
+- [API Documentation](docs/API.md)
+- [Database Schema](docs/DATABASE.md)
+- [User Guide](docs/USER_GUIDE.md)
+- [Function Reference](docs/FUNCTIONS.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+
+## File Structure
+
+```
+essential-crm/
+├── api/              # API endpoints
+├── assets/           # CSS, JS, images
+├── components/       # Reusable PHP components
+├── config/           # Configuration files
+├── database/         # Database schema and migrations
+├── docs/             # Documentation
+├── includes/         # Core PHP includes
+├── pages/            # Main application pages
+├── templates/        # Email/message templates
+├── uploads/          # User uploads (photos, etc.)
+└── documents/        # Stored documents
+```
+
+## License
+
+Proprietary - Essential CRM for Essentia business use

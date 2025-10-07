@@ -1,0 +1,385 @@
+/* Essential CRM Custom Styles */
+
+:root {
+    --primary-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --dark-color: #343a40;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Navigation */
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+.navbar-brand i {
+    color: #00d4ff;
+}
+
+/* Cards */
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 2px solid #e9ecef;
+    font-weight: 600;
+}
+
+/* Badges */
+.badge {
+    padding: 0.35em 0.65em;
+    font-weight: 500;
+}
+
+.badge-new {
+    background-color: #007bff;
+}
+
+.badge-contacted {
+    background-color: #17a2b8;
+}
+
+.badge-meeting {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-pilot {
+    background-color: #28a745;
+}
+
+.badge-installed {
+    background-color: #6c757d;
+}
+
+.badge-lost {
+    background-color: #dc3545;
+}
+
+/* Lead Cards */
+.lead-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.lead-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.lead-card .card-body {
+    padding: 1.25rem;
+}
+
+.lead-score {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Stats Cards */
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.stat-card .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card .stat-label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    color: #6c757d;
+    letter-spacing: 0.5px;
+}
+
+.stat-card.stat-primary .stat-number {
+    color: var(--primary-color);
+}
+
+.stat-card.stat-success .stat-number {
+    color: var(--success-color);
+}
+
+.stat-card.stat-warning .stat-number {
+    color: var(--warning-color);
+}
+
+.stat-card.stat-info .stat-number {
+    color: var(--info-color);
+}
+
+/* Activity Timeline */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #dee2e6;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.5rem;
+    top: 0.5rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    border: 2px solid #fff;
+}
+
+.timeline-item.email::before {
+    background-color: var(--info-color);
+}
+
+.timeline-item.call::before {
+    background-color: var(--success-color);
+}
+
+.timeline-item.meeting::before {
+    background-color: var(--warning-color);
+}
+
+/* Task List */
+.task-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    transition: background-color 0.2s;
+}
+
+.task-item:hover {
+    background-color: #f8f9fa;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item.overdue {
+    border-left: 3px solid var(--danger-color);
+}
+
+.task-item.due-today {
+    border-left: 3px solid var(--warning-color);
+}
+
+.task-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
+}
+
+/* Meeting Mode */
+.meeting-mode {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    padding: 2rem;
+}
+
+.talk-track {
+    background-color: #f8f9fa;
+    border-left: 4px solid var(--primary-color);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.talk-track ol {
+    margin-bottom: 0;
+    padding-left: 1.5rem;
+}
+
+.talk-track li {
+    padding: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.roi-calculator {
+    background-color: #e7f3ff;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+}
+
+.roi-result {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--success-color);
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Discovery Questions */
+.discovery-question {
+    margin-bottom: 1.5rem;
+}
+
+.discovery-question label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Document List */
+.document-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.document-item:hover {
+    background-color: #f8f9fa;
+}
+
+.document-icon {
+    font-size: 2rem;
+    margin-right: 1rem;
+    color: var(--primary-color);
+}
+
+/* Templates */
+.template-card {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.template-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0.5rem 1rem rgba(0, 123, 255, 0.15);
+}
+
+.template-preview {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    font-family: monospace;
+    font-size: 0.875rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* Buttons */
+.btn {
+    font-weight: 500;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Forms */
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Footer */
+.footer {
+    margin-top: auto;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Modals */
+.modal-header {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.modal-header .close {
+    color: #fff;
+    opacity: 1;
+}
+
+/* Tables */
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+    cursor: pointer;
+}
+
+/* Loading Spinner */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* Utilities */
+.text-muted-light {
+    color: #adb5bd;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.hover-shadow {
+    transition: box-shadow 0.2s;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stat-card .stat-number {
+        font-size: 2rem;
+    }
+    
+    .lead-score {
+        font-size: 1.5rem;
+    }
+    
+    .talk-track li {
+        font-size: 1rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .footer,
+    .btn,
+    .form-control {
+        display: none;
+    }
+}
